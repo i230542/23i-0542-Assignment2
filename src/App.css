@@ -1,38 +1,159 @@
-.App {
-  text-align: center;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  overflow: hidden; 
+  background-color: #121212;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.cricket-app {
+  width: 100vw;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  color: white;
+  padding: 10px;
+}
+
+.header-info {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Stadium Container */
+.game-screen {
+  position: relative;
+  width: 95%;
+  max-width: 850px;
+  height: 45vh; 
+  background: radial-gradient(circle, #388e3c 0%, #1b5e20 100%);
+  border: 4px solid #444;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Side Strips from Assignment PDF */
+.side-strip {
+  position: absolute;
+  top: 0;
+  width: 45px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 5;
+}
+.left-strip { left: 0; border-right: 2px solid #ffd700; }
+.right-strip { right: 0; border-left: 2px solid #ffd700; }
+
+.zone { flex: 1; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); color: white; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.z-out { background: #d32f2f; }
+.z-6 { background: #ffea00; color: black; }
+.z-4 { background: #2e7d32; }
+.z-0 { background: #555; }
+
+/* Scoreboard Overlay */
+.overlay-board {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.85);
+  border: 2px solid #ffd700;
+  padding: 10px 25px;
+  display: flex;
+  gap: 30px;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.stat-item { text-align: center; }
+.stat-label { font-size: 10px; color: #aaa; text-transform: uppercase; }
+.stat-val { color: #ffd700; font-size: 1.4rem; font-weight: bold; }
+
+/* Sprites */
+.batsman-emoji {
+  position: absolute;
+  bottom: 20%;
+  left: 20%;
+  font-size: 4rem;
+}
+
+/* Power Bar Section */
+.power-section {
+  width: 95%;
+  max-width: 850px;
+  margin-top: 20px;
+}
+
+.bar-main {
+  position: relative;
+  height: 40px;
+  display: flex;
+  border: 2px solid white;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #222;
+}
+
+.slider-pin {
+  position: absolute;
+  top: -8px;
+  width: 8px;
+  height: 56px;
+  background: #fff;
+  border: 2px solid #000;
+  z-index: 20;
+  box-shadow: 0 0 10px white;
+}
+
+.scale-numbers {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #bbb;
+}
+
+/* Controls */
+.controls {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.btn-style {
+  padding: 10px 20px;
+  margin: 0 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-hit {
+  margin-top: 15px;
+  padding: 15px 70px;
+  font-size: 1.3rem;
+  background: #ffd700;
+  border: none;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.btn-hit:disabled {
+  background: #555;
+  cursor: not-allowed;
 }
